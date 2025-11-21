@@ -1,52 +1,49 @@
 import React from 'react';
-import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
+import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { useTheme } from '../context/ThemeContext';
 
 export default function SafetyScreen() {
+  const { colors } = useTheme();
   const safetyTools = [
     {
       id: 1,
-      title: 'Fake Call',
-      description: 'Simulate an incoming call to exit uncomfortable situations'
+      title: 'Low-Network SOS',
+      description: 'Send an SMS-based emergency alert when internet conectivity is weak or unavailable'
     },
     {
       id: 2,
-      title: 'Quick Record',
-      description: 'Instantly start recording video evidence'
+      title: 'Geo-Fancing',
+      description: 'Lets mark safe or risky areas and get automatic entry/exit alerts'
     },
     {
       id: 3,
-      title: 'Shake to Alert',
-      description: 'Shake your phone to send emergency signal'
-    },
-    {
-      id: 4,
       title: 'Safe Route',
       description: 'Find the safest route to your destination'
     },
     {
-      id: 5,
-      title: 'Live Stream',
-      description: 'Stream live video to trusted contacts'
+      id: 4,
+      title: 'Trusted Contacts',
+      description: 'Stores and manages the people you rely on in emergencies'
     },
     {
-      id: 6,
-      title: 'Voice Command',
-      description: 'Activate features with voice commands'
-    }
+      id: 5,
+      title: 'Auto-CheckIn',
+      description: "Automatically notifies contacts if you don't check in at regular intervals"
+    },
   ];
 
   return (
-    <View className="flex-1 bg-white">
+    <View style={{ backgroundColor: colors.background }} className="flex-1">
       <ScrollView className="flex-1 p-6">
         {/* Header */}
         <View className="mb-6">
-          <Text className="text-3xl font-bold text-gray-900">Safety Tools</Text>
-          <Text className="text-lg text-gray-600 mt-2">
+          <Text style={{ color: colors.text }} className="text-3xl font-bold">Safety Tools</Text>
+          <Text style={{ color: colors.textSecondary }} className="text-lg mt-2">
             Features to help you stay protected
           </Text>
         </View>
 
-        <View className="h-px bg-gray-200 my-4" />
+        <View style={{ backgroundColor: colors.border }} className="h-px my-4" />
 
         {/* Safety Tools List */}
         <View className="space-y-4">
@@ -56,8 +53,14 @@ export default function SafetyScreen() {
         </View>
 
         {/* Safety Tips */}
-        <TouchableOpacity className="mt-8 bg-blue-50 p-4 rounded-2xl border border-blue-200">
-          <Text className="text-lg font-semibold text-blue-800 text-center">
+        <TouchableOpacity
+          style={{
+            backgroundColor: colors.surface,
+            borderColor: colors.border
+          }}
+          className="mt-8 p-4 rounded-2xl border"
+        >
+          <Text style={{ color: colors.primary }} className="text-lg font-semibold text-center">
             Safety Tips
           </Text>
         </TouchableOpacity>
@@ -73,10 +76,18 @@ type SafetyTool = {
 };
 
 function SafetyToolCard({ tool }: { tool: SafetyTool }) {
+  const { colors } = useTheme();
+
   return (
-    <TouchableOpacity className="bg-white rounded-2xl border border-gray-200 p-4">
-      <Text className="text-xl font-semibold text-gray-900">{tool.title}</Text>
-      <Text className="text-gray-600 mt-2">{tool.description}</Text>
+    <TouchableOpacity
+      style={{
+        backgroundColor: colors.surface,
+        borderColor: colors.border
+      }}
+      className="rounded-2xl border p-4"
+    >
+      <Text style={{ color: colors.text }} className="text-xl font-semibold">{tool.title}</Text>
+      <Text style={{ color: colors.textSecondary }} className="mt-2">{tool.description}</Text>
     </TouchableOpacity>
   );
 }

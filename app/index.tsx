@@ -1,13 +1,14 @@
-import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import React from 'react';
 import { StatusBar } from 'react-native';
 import BottomTabNavigator from './components/BottomTabNavigator';
 import LoginScreen from './components/LoginScreen';
 import SignUpScreen from './components/SignUpScreen';
+import { ThemeProvider } from './context/ThemeContext';
 
 const Stack = createNativeStackNavigator();
 
-export default function App() {
+function AppNavigator() {
   return (
     <>
       <StatusBar barStyle="light-content" />
@@ -17,5 +18,13 @@ export default function App() {
         <Stack.Screen name="Main" component={BottomTabNavigator} />
       </Stack.Navigator>
     </>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <AppNavigator />
+    </ThemeProvider>
   );
 }

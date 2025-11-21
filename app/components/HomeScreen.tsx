@@ -1,15 +1,18 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
+import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { useTheme } from '../context/ThemeContext';
 
 export default function HomeScreen() {
+  const { colors } = useTheme();
+
   return (
-    <View className="flex-1 bg-white">
+    <View style={{ backgroundColor: colors.background }} className="flex-1">
       <ScrollView className="flex-1 p-6">
 
         {/* Header */}
         <View className="items-center mb-8">
-          <Text className="text-3xl font-bold text-pink-600">Emergency SOS</Text>
-          <Text className="text-lg text-pink-400 mt-2">Press & Hold</Text>
+          <Text style={{ color: colors.primary }} className="text-3xl font-bold">Emergency SOS</Text>
+          <Text style={{ color: colors.primary }} className="text-lg mt-2">Press & Hold</Text>
         </View>
 
         {/* SOS Button */}
@@ -21,32 +24,29 @@ export default function HomeScreen() {
 
         {/* Quick Actions */}
         <View className="mb-8">
-          <Text className="text-xl font-semibold text-pink-600 mb-4">Quick Actions</Text>
-          
+          <Text style={{ color: colors.primary }} className="text-xl font-semibold mb-4">Quick Actions</Text>
+
           <View className="space-y-4">
-            <QuickActionItem 
+            <QuickActionItem
               title="Share Location"
               subtitle="Send your live location"
             />
-            <QuickActionItem 
+            <QuickActionItem
               title="Fake Call"
               subtitle="Simulate an incoming call"
             />
-            <QuickActionItem 
+            <QuickActionItem
               title="Loud Alarm"
               subtitle="Activate emergency siren"
             />
-            <QuickActionItem 
+            <QuickActionItem
               title="Safety Status"
             />
           </View>
         </View>
 
         {/* Status Card */}
-        <View className="bg-green-50 p-4 rounded-2xl border border-green-200">
-          <Text className="text-lg font-semibold text-green-700">All systems active</Text>
-          <Text className="text-green-500 mt-1">Protected</Text>
-        </View>
+        <StatusCard />
 
       </ScrollView>
     </View>
@@ -54,10 +54,35 @@ export default function HomeScreen() {
 }
 
 function QuickActionItem({ title, subtitle }: { title: string; subtitle?: string }) {
+  const { colors, isDarkMode } = useTheme();
+
   return (
-    <TouchableOpacity className="bg-pink-50 p-4 rounded-2xl border border-pink-200">
-      <Text className="text-lg font-semibold text-pink-700">{title}</Text>
-      {subtitle && <Text className="text-pink-500 mt-1">{subtitle}</Text>}
+    <TouchableOpacity
+      style={{
+        backgroundColor: isDarkMode ? colors.surface : colors.primaryLight,
+        borderColor: colors.primary
+      }}
+      className="p-4 rounded-2xl border"
+    >
+      <Text style={{ color: colors.primary }} className="text-lg font-semibold">{title}</Text>
+      {subtitle && <Text style={{ color: colors.primary }} className="mt-1 opacity-75">{subtitle}</Text>}
     </TouchableOpacity>
+  );
+}
+
+function StatusCard() {
+  const { colors, isDarkMode } = useTheme();
+
+  return (
+    <View
+      style={{
+        backgroundColor: isDarkMode ? colors.surface : colors.successLight,
+        borderColor: colors.success
+      }}
+      className="p-4 rounded-2xl border"
+    >
+      <Text style={{ color: colors.success }} className="text-lg font-semibold">All systems active</Text>
+      <Text style={{ color: colors.success }} className="mt-1 opacity-75">Protected</Text>
+    </View>
   );
 }

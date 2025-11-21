@@ -6,11 +6,14 @@ import HomeScreen from './HomeScreen';
 import ProfileScreen from './ProfileScreen';
 import SafetyScreen from './SafetyScreen';
 import SettingsScreen from './SettingsScreen';
+import { useTheme } from '../context/ThemeContext'; // Adjust the path based on your project structure
 
 const Tab = createBottomTabNavigator();
 const { width } = Dimensions.get('window');
 
 export default function BottomTabNavigator() {
+  const { colors, isDarkMode } = useTheme();
+
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
@@ -45,9 +48,9 @@ export default function BottomTabNavigator() {
         },
         headerShown: false,
         tabBarStyle: {
-          backgroundColor: 'white',
+          backgroundColor: colors.surface,
           borderTopWidth: 1,
-          borderTopColor: '#f3f4f6',
+          borderTopColor: colors.border,
           height: 80,
           paddingBottom: 20,
           paddingTop: 10,
@@ -80,6 +83,7 @@ type TabBarIconProps = {
 };
 
 const TabBarIcon = ({ focused, iconName, label }: TabBarIconProps) => {
+  const { colors, isDarkMode } = useTheme();
   const scaleAnim = useRef(new Animated.Value(1)).current;
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
@@ -120,12 +124,15 @@ const TabBarIcon = ({ focused, iconName, label }: TabBarIconProps) => {
       <Animated.View
         style={{
           transform: [{ scale: scaleAnim }],
+          backgroundColor: focused ? (isDarkMode ? colors.primaryLight : colors.primaryLight) : 'transparent',
+          borderRadius: 12,
+          padding: 12,
         }}
-        className={`p-3 rounded-2xl ${focused ? 'bg-pink-50' : ''}`}
       >
         <Text
-          className={`text-lg ${focused ? 'text-pink-600' : 'text-gray-400'}`}
           style={{
+            fontSize: 18,
+            color: colors.primary,
             textShadowColor: focused ? 'rgba(236, 72, 153, 0.3)' : 'transparent',
             textShadowOffset: { width: 0, height: 0 },
             textShadowRadius: focused ? 10 : 0,
@@ -144,9 +151,12 @@ const TabBarIcon = ({ focused, iconName, label }: TabBarIconProps) => {
               inputRange: [0, 1],
               outputRange: [5, 0]
             })
-          }]
+          }],
+          color: focused ? colors.primary : colors.textSecondary,
+          fontSize: 12,
+          fontWeight: '600',
+          marginTop: 4,
         }}
-        className={`text-xs font-semibold mt-1 ${focused ? 'text-pink-600' : 'text-gray-400'}`}
       >
         {label}
       </Animated.Text>
@@ -156,147 +166,16 @@ const TabBarIcon = ({ focused, iconName, label }: TabBarIconProps) => {
         <Animated.View
           style={{
             opacity: fadeAnim,
-            transform: [{ scale: fadeAnim }]
+            transform: [{ scale: fadeAnim }],
+            width: 6,
+            height: 6,
+            backgroundColor: colors.primary,
+            borderRadius: 3,
+            position: 'absolute',
+            top: -4,
           }}
-          className="absolute -top-1 w-1.5 h-1.5 bg-pink-500 rounded-full"
         />
       )}
     </View>
   );
 };
-
-// Alternative Floating Tab Bar Design (Uncomment to use)
-/*
-export default function BottomTabNavigator() {
-  return (
-    <Tab.Navigator
-      screenOptions={({ route }) => ({
-        tabBarIcon: ({ focused, color, size }) => {
-          let iconName;
-          let label;
-          
-          if (route.name === 'Home') {
-            iconName = '🏠';
-            label = 'Home';
-          } else if (route.name === 'Contacts') {
-            iconName = '👥';
-            label = 'Contacts';
-          // } else if (route.name === 'Safety') {
-            iconName = '🛡️';
-            label = 'Safety';
-          } else if (route.name === 'Profile') {
-            iconName = '👤';
-            label = 'Profile';
-          }
-
-          return (
-            <FloatingTabIcon 
-              focused={focused} 
-              iconName={iconName} 
-              label={label} 
-            />
-          );
-        },
-        headerShown: false,
-        tabBarStyle: {
-          backgroundColor: 'transparent',
-          borderTopWidth: 0,
-          height: 90,
-          position: 'absolute',
-          bottom: 20,
-          left: 20,
-          right: 20,
-          elevation: 0,
-          shadowColor: 'transparent',
-        },
-        tabBarShowLabel: false,
-      })}
-    >
-      <Tab.Screen name="Home" component={HomeScreen} />
-      <Tab.Screen name="Contacts" component={ContactsScreen} />
-      <Tab.Screen name="Safety" component={SafetyScreen} />
-      <Tab.Screen name="Profile" component={ProfileScreen} />
-      <Tab.Screen 
-        name="Settings" 
-        component={SettingsScreen}
-        options={{
-          tabBarButton: () => null,
-        }}
-      />
-    </Tab.Navigator>
-  );
-}
-
-const FloatingTabIcon = ({ focused, iconName, label }) => {
-  const scaleAnim = useRef(new Animated.Value(1)).current;
-  const translateYAnim = useRef(new Animated.Value(0)).current;
-
-  useEffect(() => {
-    if (focused) {
-      Animated.parallel([
-        Animated.spring(scaleAnim, {
-          toValue: 1.3,
-          friction: 3,
-          tension: 40,
-          useNativeDriver: true,
-        }),
-        Animated.spring(translateYAnim, {
-          toValue: -8,
-          friction: 3,
-          tension: 40,
-          useNativeDriver: true,
-        })
-      ]).start();
-    } else {
-      Animated.parallel([
-        Animated.spring(scaleAnim, {
-          toValue: 1,
-          friction: 3,
-          tension: 40,
-          useNativeDriver: true,
-        }),
-        Animated.spring(translateYAnim, {
-          toValue: 0,
-          friction: 3,
-          tension: 40,
-          useNativeDriver: true,
-        })
-      ]).start();
-    }
-  }, [focused]);
-
-  return (
-    <Animated.View 
-      style={{ 
-        transform: [
-          { scale: scaleAnim },
-          { translateY: translateYAnim }
-        ] 
-      }}
-      className="items-center justify-center"
-    >
-      <View 
-        className={`w-14 h-14 rounded-2xl items-center justify-center shadow-lg ${
-          focused 
-            ? 'bg-gradient-to-r from-pink-500 to-pink-600 shadow-pink-200' 
-            : 'bg-white shadow-gray-200'
-        }`}
-      >
-        <Text 
-          className={`text-lg ${focused ? 'text-white' : 'text-gray-400'}`}
-        >
-          {iconName}
-        </Text>
-      </View>
-      
-      <Text 
-        className={`text-xs font-semibold mt-2 ${
-          focused ? 'text-pink-600' : 'text-gray-400'
-        }`}
-      >
-        {label}
-      </Text>
-    </Animated.View>
-  );
-};
-*/
